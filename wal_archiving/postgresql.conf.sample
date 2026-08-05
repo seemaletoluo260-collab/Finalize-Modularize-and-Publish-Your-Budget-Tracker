@@ -1,0 +1,4 @@
+# WAL archive configuration sample
+wal_level = replica
+archive_mode = on
+archive_command = 'cp %p /home/$USER/backups/wal/%f'
