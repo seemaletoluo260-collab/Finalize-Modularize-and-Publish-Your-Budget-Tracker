@@ -1,3 +1,5 @@
+import { calculateTotal, renderExpenses } from './budget.js';
+
 const state = { token: localStorage.getItem('spendwiseToken'), nextUrl: '/api/expenses/', category: '', search: '' };
 const $ = (selector) => document.querySelector(selector);
 
@@ -14,21 +16,8 @@ async function apiFetch(url, options = {}) {
   return data;
 }
 
-function renderExpenses(data) {
-  const items = data.results || [];
-  $('#expense-list').innerHTML = items.length ? items.map((expense, index) => `<article class="expense-item" style="animation-delay:${index * 45}ms"><div><p>${escapeHtml(expense.description)}</p><span class="expense-meta">${escapeHtml(expense.category)} / ${new Date(expense.created_at).toLocaleDateString()}</span></div><strong class="expense-price">${money(expense.amount)}</strong></article>`).join('') : '<p class="muted">No expenses match this view yet.</p>';
-  const total = items.reduce((sum, expense) => sum + Number(expense.amount), 0);
-  $('#total-amount').textContent = money(total);
-  $('#entry-count').textContent = data.count || 0;
-  $('#previous-button').disabled = !data.previous;
-  $('#next-button').disabled = !data.next;
-  $('#previous-button').dataset.url = data.previous || '';
-  $('#next-button').dataset.url = data.next || '';
-  $('#page-label').textContent = `Page ${new URL(state.nextUrl, window.location.origin).searchParams.get('page') || 1}`;
-}
-
 function escapeHtml(value) { const node = document.createElement('div'); node.textContent = value; return node.innerHTML; }
-async function loadExpenses(url = '/api/expenses/') { state.nextUrl = url; const requestUrl = new URL(url, window.location.origin); if (state.category) requestUrl.searchParams.set('category', state.category); else requestUrl.searchParams.delete('category'); if (state.search) requestUrl.searchParams.set('search', state.search); else requestUrl.searchParams.delete('search'); requestUrl.searchParams.set('ordering', '-created_at'); try { const data = await apiFetch(requestUrl.toString()); renderExpenses(data); showError('#api-error', ''); } catch (error) { showError('#api-error', error.message); } }
+async function loadExpenses(url = '/api/expenses/') { state.nextUrl = url; const requestUrl = new URL(url, window.location.origin); if (state.category) requestUrl.searchParams.set('category', state.category); else requestUrl.searchParams.delete('category'); if (state.search) requestUrl.searchParams.set('search', state.search); else requestUrl.searchParams.delete('search'); requestUrl.searchParams.set('ordering', '-created_at'); try { const data = await apiFetch(requestUrl.toString()); renderExpenses(data, { querySelector: $, money, escapeHtml, state, origin: window.location.origin, totalCalculator: calculateTotal }); showError('#api-error', ''); } catch (error) { showError('#api-error', error.message); } }
 
 $('#login-form').addEventListener('submit', async (event) => { event.preventDefault(); showError('#login-error', ''); try { const response = await fetch('/api/login/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: $('#username').value, password: $('#password').value }) }); const data = await response.json(); if (!response.ok) throw new Error('That username or password was not accepted.'); state.token = data.token; localStorage.setItem('spendwiseToken', state.token); setView(true); loadExpenses(); } catch (error) { showError('#login-error', error.message); } });
 $('#logout-button').addEventListener('click', () => { localStorage.removeItem('spendwiseToken'); state.token = null; setView(false); });

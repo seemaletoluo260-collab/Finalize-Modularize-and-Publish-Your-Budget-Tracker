@@ -1,6 +1,15 @@
-# SpendWise Django REST API
+# SpendWise Expense Tracker
 
-A Week 7 expense manager built with Django, Django REST Framework, token authentication, and a connected browser dashboard.
+A polished capstone expense tracker built with Django, Django REST Framework, token authentication, ES Modules, Bootstrap 5, and a responsive custom dashboard.
+
+## Completed feature set
+
+- Secure token-based login with per-user expense ownership
+- Create and browse expenses with amount, description, category, and date
+- Search descriptions, filter by category, and paginate API results
+- Modular front-end logic in `static/budget.js` with exported `calculateTotal()` and `renderExpenses()` functions
+- Responsive Bootstrap grid, form, and button utilities combined with the custom SpendWise visual system
+- Accessible form labels, validation, focus states, and API error feedback
 
 ## Run locally
 
@@ -14,6 +23,12 @@ python manage.py runserver
 ```
 
 Open http://127.0.0.1:8000/. The API is available at `/api/expenses/` and token login is available at `/api/login/`.
+
+## Publish
+
+The Django dashboard and API must run together, so GitHub Pages alone cannot host the finished authenticated product. Publish the repository source and portfolio documentation on GitHub, then deploy the Django project to a Python-capable host such as Render or Railway. Set `DJANGO_ALLOWED_HOSTS`, `DJANGO_SECRET_KEY`, and the database environment variables in the host dashboard before running `collectstatic` and starting the web service.
+
+For a final review, test the login, add-expense, search, category-filter, pagination, and sign-out flows at narrow mobile and wide desktop widths.
 
 The default database is SQLite so the demo runs immediately. To use PostgreSQL, set `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, and `POSTGRES_PORT` before running migrations.
 
