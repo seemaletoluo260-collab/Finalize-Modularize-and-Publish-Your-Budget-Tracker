@@ -1,0 +1,54 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendWise | Expense dashboard</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+  <main class="shell">
+    <section class="brand-panel">
+      <p class="eyebrow">PERSONAL FINANCE / LIVE API</p>
+      <h1>Make room for what matters.</h1>
+      <p class="intro">SpendWise turns everyday spending into a clear, calm picture of your money.</p>
+      <div class="signal"><span class="signal-dot"></span><span id="connection-label">API connection ready</span></div>
+    </section>
+    <section class="app-panel">
+      <div id="login-view" class="view">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Sign in to your ledger</h2>
+        <p class="muted">Use a Django user account to view private expenses.</p>
+        <form id="login-form" class="form-stack">
+          <label>Username<input id="username" name="username" autocomplete="username" required></label>
+          <label>Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary-button" type="submit">Open dashboard <span>-></span></button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+      </div>
+      <div id="dashboard-view" class="view hidden">
+        <header class="dashboard-header">
+          <div><p class="eyebrow">YOUR LEDGER</p><h2>Good spending, made visible.</h2></div>
+          <button id="logout-button" class="text-button" type="button">Sign out</button>
+        </header>
+        <section class="summary-row">
+          <div><span class="summary-label">Visible total</span><strong id="total-amount">$0.00</strong></div>
+          <div><span class="summary-label">Entries</span><strong id="entry-count">0</strong></div>
+        </section>
+        <form id="expense-form" class="expense-form">
+          <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+          <input id="description" name="description" maxlength="255" placeholder="What did you spend on?" required>
+          <select id="category" name="category" required><option value="">Category</option><option>Food</option><option>Transport</option><option>Home</option><option>Health</option><option>Fun</option><option>Other</option></select>
+          <button class="primary-button" type="submit">Add expense <span>+</span></button>
+        </form>
+        <div class="toolbar"><input id="search" placeholder="Search descriptions..."><div id="category-buttons" class="category-buttons"><button class="category-button active" data-category="" type="button">All</button><button class="category-button" data-category="Food" type="button">Food</button><button class="category-button" data-category="Transport" type="button">Transport</button><button class="category-button" data-category="Home" type="button">Home</button><button class="category-button" data-category="Fun" type="button">Fun</button></div></div>
+        <div id="expense-list" class="expense-list"></div>
+        <div class="list-footer"><button id="previous-button" class="text-button" type="button">Previous</button><span id="page-label">Page 1</span><button id="next-button" class="text-button" type="button">Next</button></div>
+        <p id="api-error" class="error" role="alert"></p>
+      </div>
+    </section>
+  </main>
+  <script src="{% static 'app.js' %}"></script>
+</body>
+</html>
